@@ -4,8 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        .cardPerson {
+            width: 300px;
+            margin: 2rem;
+            padding: 1rem;
+            border: 1px solid purple;
+        }
+    </style>
 </head>
 <body>
-    
+    <div id="list-people"></div>
+    <script>
+        fetch("http://localhost:3000/personas")
+        .then((res) => res.json())
+        .then((data) => {
+            data.forEach((person) =>{
+                document.getElementById("list-people").innerHTML += 
+                `<div class="cardPerson">
+                    <p>Nombre: ${person.name}</p>
+                    <p>Apellido: ${person.surname}</p>
+                    <p>Edad: ${person.age}</p>
+                </div>`
+            })
+        })
+    </script>
 </body>
 </html>
