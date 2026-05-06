@@ -4,44 +4,41 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <style>
-        * {
-            font-family: Arial, Helvetica, sans-serif; }
-        #list-people {
-            display: flex;
-            flex-direction: row;
-        }
-        .cardPerson {
-            width: 300px;
-            margin: 0.5rem;
-            padding: 1rem;
-            border: 1px solid rgb(64, 64, 64);
-            border-radius: 12px;
-            background-color: rgb(67, 216, 75);
-        }
-    </style>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
     <h1>Ejercicios Modulo 2 • Lección 4</h1>
+    
+    <div>
+        <div id="agregar-persona">
+            <h2>Agregar persona</h2>
+            <form action="http://localhost:3000/nueva-persona" method="post">
+                <input type="text" placeholder="Nombre" name="name">
+                <input type="text" placeholder="Apellido" name="surname">
+                <input type="number" placeholder="Edad" name="age">
+                <button type="submit">Agregar persona</button>
+            </form>
+        </div>
+        <div id="modificar-persona">
+            <div id="formulario-modificar">
+                <input type="text" placeholder="Nombre" id="name">
+                <input type="text" placeholder="Apellido" id="surname">
+                <input type="number" placeholder="Edad" id="age">
+                <button onclick="modificarPersona()">Modificar</button>
+            </div>
+        </div>
+        <div>
+            <form action="http://localhost:3000/borrar-persona" method="delete">
+                <input type="text" placeholder="Nombre" name="name">
+                <button type="submit">Eliminar persona</button>
+            </form>
+        </div>
+
+
+    </div>
+    
     <div id="list-people"></div>
-    <form>
-        <input type="text" name="name">
-        <input type="text" name="surname">
-        <input type="number" name="age">
-    </form>
-    <script>
-        fetch("http://localhost:3000/personas")
-        .then((res) => res.json())
-        .then((data) => {
-            data.forEach((person) =>{
-                document.getElementById("list-people").innerHTML += 
-                `<div class="cardPerson">
-                    <p>Nombre: ${person.name}</p>
-                    <p>Apellido: ${person.surname}</p>
-                    <p>Edad: ${person.age}</p>
-                </div>`
-            })
-        })
-    </script>
+
+    <script src="index.js"></script>
 </body>
 </html>
