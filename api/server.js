@@ -22,7 +22,7 @@ app.post("/nueva-persona", (req, res) => {
     age: req.body.age
     }
     
-    people.push(data)
+    people.push(nuevaPersona)
     res.redirect("http://127.0.0.1:5500/M2_4/app/index.html")
 })
 
@@ -39,14 +39,15 @@ app.put("/modificar-persona", (req, res)=>{
 })
 
 app.delete("/borrar-persona", (req, res)=> {
-    const personDeleted = req.body
+    console.log(req.body)
+    const data = req.body.name
 
     for(let i= 0; i < people.length; i++){
-        if(personDeleted.name === people[i].name){
+        if(data === people[i].name){
             people.splice(i, 1)
         }
     }
-    send.res(people)
+    res.send(people)
 })
 
 app.listen(process.env.PORT || 3000)
